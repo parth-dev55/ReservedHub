@@ -51,10 +51,10 @@ public class Inventory {
     @Column(nullable = false, precision = 5, scale = 2)
     private BigDecimal surgeFactor;
 
-    @Column(nullable = false, precision = 5, scale = 2)
+    @Column(nullable = false, precision = 10, scale = 2)
     private BigDecimal price;
 
-    @Column(nullable = false, precision = 10, scale = 2)
+    @Column(nullable = false)
     private String city;
 
     private Boolean closed;
