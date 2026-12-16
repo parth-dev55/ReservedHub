@@ -4,6 +4,10 @@ package com.java.project.ReservedHub.entity;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
+import org.hibernate.annotations.CreationTimestamp;
+import org.hibernate.annotations.UpdateTimestamp;
+
+import java.time.LocalDateTime;
 
 @Entity
 @Getter
@@ -25,7 +29,17 @@ public class Hotel {
     @Column(columnDefinition = "Text[]")
     private String amenities;
 
+    @CreationTimestamp
+    private LocalDateTime createdDate;
 
+    @UpdateTimestamp
+    private LocalDateTime updatedDate;
+
+    @Embedded
+    private HotelContactInfo contactInfo;
+
+    @Column(nullable = false)
+    private Boolean active;
 
 
 }
